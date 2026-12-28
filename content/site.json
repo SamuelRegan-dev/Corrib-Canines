@@ -1,0 +1,55 @@
+{
+  "title": "DOG SITTING\nAND WALKS",
+  "headerPhoto": "/uploads/corrib6.webp",
+  "intro": [],
+  "services": [
+    {
+      "name": "30 minute walk",
+      "prices": [
+        { "label": "1 dog", "amount": 15 },
+        { "label": "2 dogs", "amount": 20 }
+      ],
+      "paragraphs": ["Perfect for a quick bathroom break and some light exercise."]
+    },
+    {
+      "name": "60 minute walk",
+      "prices": [
+        { "label": "1 dog", "amount": 20 },
+        { "label": "2 dogs", "amount": 25 }
+      ],
+      "paragraphs": ["A full hour of exercise, exploration, and enrichment."]
+    },
+    {
+      "name": "Daily check-ins",
+      "prices": [{ "amount": 30, "unit": "per day" }],
+      "paragraphs": [
+        "Daily check-ins consist of a morning & evening visit, 1–2 walks, feeding, toilet & playtime. Additionally, any grooming such as brushing, medicines etc."
+      ]
+    },
+    {
+      "name": "Late night stays",
+      "prices": [{ "amount": 40, "unit": "a night" }],
+      "paragraphs": [
+        "This service includes a morning check in, two walks, during the day, treats, plenty of company in the evening, and settling your dog in for bed before I leave for the night."
+      ]
+    },
+    {
+      "name": "Overnight care (per day)",
+      "prices": [
+        { "label": "1–3 days", "amount": 50 },
+        { "label": "3–5 days", "amount": 45 },
+        { "label": "6+ days", "amount": 40 }
+      ],
+      "paragraphs": [
+        "**Overnight care:**\nThis is a full service dedicated to keeping your dog's routine as consistent and stress-free as possible while you're away. Your dog stays in the comfort of their own home with the full attention of a trusted caregiver.",
+        "Whether your dog struggles with loneliness, needs medication, or simply thrives off human company, this will be a personalised service built entirely around their needs. I'm there throughout the day and night to provide meals, walks, medication, activities, and anything else they require."
+      ]
+    },
+    {
+      "name": "Meet & greet",
+      "prices": [{ "amount": 10, "unit": "per visit" }],
+      "paragraphs": ["Get to know each other before committing to regular services."]
+    }
+  ],
+  "sections": []
+}

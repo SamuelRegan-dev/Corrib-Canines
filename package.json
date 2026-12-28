@@ -1,10 +1,12 @@
- {
+{
   "name": "corribcanines",
   "version": "1.0.0",
   "description": "Website for Corrib Canines, a local dog sitting and walking service. Built with HTML, CSS and JavaScript. (in development)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "dev": "npm run build && netlify dev"
   },
   "repository": {
     "type": "git",
@@ -19,6 +21,7 @@
   },
   "homepage": "https://github.com/SamuelRegan-dev/Corrib-Canines#readme",
   "dependencies": {
-    "nodemailer": "^8.0.1"
+    "nodemailer": "^11.4.1",
+    "sharp": "^0.35.6"
   }
 }

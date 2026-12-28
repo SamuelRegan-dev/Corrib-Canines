@@ -1,0 +1,103 @@
+# Editing form shown to the site owner in Pages CMS.
+media:
+  input: content/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+
+settings:
+  config: false
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: content/site.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Main heading
+        type: text
+        required: true
+      - name: headerPhoto
+        label: Header photo
+        description: The large photo at the top of the page. Wide photos work best.
+        type: image
+        required: true
+      - name: intro
+        label: Introduction
+        description: Optional paragraphs between the main heading and the prices.
+        type: text
+        list: true
+      - name: services
+        label: Services and prices
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Service name
+            type: string
+            required: true
+            options:
+              maxlength: 60
+          - name: prices
+            label: Prices
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible: false
+            fields:
+              - name: label
+                label: Before the price (optional)
+                description: "For example: 2 dogs"
+                type: string
+              - name: amount
+                label: Price in euro
+                description: Just the number, without the € sign.
+                type: number
+                required: true
+                options:
+                  min: 1
+                  max: 1000
+              - name: unit
+                label: After the price (optional)
+                description: "For example: per day"
+                type: string
+          - name: paragraphs
+            label: Description paragraphs
+            description: "Add, delete or reorder paragraphs. For bold, put two stars on each side: **like this**."
+            type: text
+            list: true
+      - name: sections
+        label: Extra sections
+        description: Optional sections shown between the prices and the contact form.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {heading}"
+        fields:
+          - name: heading
+            label: Heading (optional)
+            type: string
+          - name: photo
+            label: Photo (optional)
+            type: image
+          - name: photoDescription
+            label: Photo description
+            description: Needed if you add a photo. Describes it for blind visitors and Google.
+            type: string
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true

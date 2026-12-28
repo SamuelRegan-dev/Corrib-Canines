@@ -1,5 +1,4 @@
 .parallax {
-    background-image: url("../assets/images/corrib6.webp");
     height: 110dvh;
     background-attachment: scroll;
     background-size: cover;
@@ -119,6 +118,37 @@ p {
     color: whitesmoke;
     font-family: 'Montserrat', sans-serif;
     text-align: left;
+}
+
+.price-name {
+    color: #fedf70;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.extra-section {
+    margin: 60px 0;
+    color: whitesmoke;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.extra-section h2 {
+    color: #ffd951;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.extra-section p {
+    text-align: left;
+    margin: 0 0 1em;
+}
+
+.extra-section img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: 0 auto 20px;
+    border-radius: 15px;
 }
 
 .description a {
@@ -305,7 +335,8 @@ html {
         font-size: 3.5vw;
     }
 
-    .description {
+    .description,
+    .extra-section {
         font-size: 3.5vw;
     }
 
