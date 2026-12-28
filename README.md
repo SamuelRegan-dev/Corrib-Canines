@@ -19,3 +19,10 @@ Clone the repo and create a `.env` file with the following variables:
 EMAIL_USER=
 EMAIL_PASS=
 RECAPTCHA_SECRET=
+DEMO_USER=
+DEMO_PASS=
+
+## Editing the content
+The owner edits `content/` through [Pages CMS](https://app.pagescms.org). Each save is a commit, which Netlify builds and deploys.
+
+Page layout is in `templates/index.html`. Use `npm run build`, `npm run dev` and `npm test`.
