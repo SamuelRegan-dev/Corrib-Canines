@@ -6,7 +6,7 @@
     <title>Corrib Canines | Demo 1</title>
     <link rel="stylesheet" href="css/cssDemo1.css">
     <link rel="icon" type="image/png" href="assets/images/corribFavicon1.webp">
-    <link rel="preload" as="image" href="assets/images/CorribDemoImg9.jpg">
+    <link rel="preload" as="image" href="{{HEADER_PHOTO}}">
 </head>
 <body>
 <!-- index.html's header: fixed, transparent, fills navy once you scroll. -->
@@ -34,14 +34,7 @@
 
 <section class="hero" id="home">
     <div class="slides">
-        <img class="slide is-active" src="assets/images/CorribDemoImg9.jpg"
-             alt="A dalmatian and a white husky on a walk beside a lake" fetchpriority="high">
-        <!-- Not lazy: both are needed within 7s and 14s of load, and a
-             deferred slide crossfades in blank. -->
-        <img class="slide" src="assets/images/CorribDemoImg8.jpg"
-             alt="A German shepherd on a lead by the shore at low tide">
-        <img class="slide" src="assets/images/CorribDemoImg5.jpg"
-             alt="A husky puppy being carried indoors">
+        {{SLIDES}}
     </div>
     <button class="slide-next" type="button" aria-label="Next image">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -54,8 +47,8 @@
         <!-- Two wordings so the line break can differ per breakpoint; the
              unused one is display:none and so is skipped by screen readers. -->
         <h1 class="reveal">
-            <span class="title-wide">Dog walking made<br>simple.</span>
-            <span class="title-narrow">Dog walking<br>made simple.</span>
+            <span class="title-wide">{{TITLE}}</span>
+            <span class="title-narrow">{{TITLE_PHONE}}</span>
         </h1>
 
         <div class="hero-links">
@@ -90,91 +83,19 @@
 </section>
 
 <section class="why" id="about">
-    <h2 class="reveal">Why choose us?</h2>
+    <h2 class="reveal">{{ABOUT_HEADING}}</h2>
 
-    <div class="why-row">
-        <div class="why-text">
-            <h3 class="reveal">Pet care you can trust</h3>
-            <p class="reveal">Filler text. Blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah.</p>
-        </div>
-        <div class="why-media reveal">
-            <img src="assets/images/CorribDemoImg4.jpg" style="object-position: center 76%;"
-                     alt="A whippet and a black collie greeting each other on a lead">
-        </div>
-    </div>
-
-    <div class="why-row reverse">
-        <div class="why-text">
-            <h3 class="reveal">Built around your dog</h3>
-            <p class="reveal">Filler text. Blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah.</p>
-        </div>
-        <div class="why-media reveal">
-            <img src="assets/images/CorribDemoImg6.jpg" style="object-position: center 62%;"
-                     alt="A black dog waiting close to heel on a playing field">
-        </div>
-    </div>
-
-    <div class="why-row">
-        <div class="why-text">
-            <h3 class="reveal">Local to Galway</h3>
-            <p class="reveal">Filler text. Blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah.</p>
-        </div>
-        <div class="why-media reveal">
-            <img src="assets/images/CorribDemoImg3.jpg" style="object-position: center 53%;"
-                     alt="A black labrador sitting on a gravel track beside a small terrier">
-        </div>
-    </div>
+    {{ABOUT}}
 </section>
 
 <section class="services" id="services">
-    <h2 class="reveal">Our Services</h2>
+    <h2 class="reveal">{{SERVICES_HEADING}}</h2>
 
-    <div class="service reveal">
-        <h3>30 minute walk</h3>
-        <div class="service-price">1 dog – €15<span class="sep">·</span>2 dogs – €20</div>
-        <p>Perfect for a quick bathroom break and some light exercise.</p>
-    </div>
-
-    <div class="service reveal">
-        <h3>60 minute walk</h3>
-        <div class="service-price">1 dog – €20<span class="sep">·</span>2 dogs – €25</div>
-        <p>A full hour of exercise, exploration, and enrichment.</p>
-    </div>
-
-    <div class="service reveal">
-        <h3>Daily check-ins</h3>
-        <div class="service-price">€30 per day</div>
-        <p>Daily check-ins consist of a morning &amp; evening visit, 1–2 walks, feeding, toilet &amp;
-            playtime. Additionally, any grooming such as brushing, medicines etc.</p>
-    </div>
-
-    <div class="service reveal">
-        <h3>Late night stays</h3>
-        <div class="service-price">€40 a night</div>
-        <p>This service includes a morning check in, two walks during the day, treats, plenty of company in
-            the evening, and settling your dog in for bed before I leave for the night.</p>
-    </div>
-
-    <div class="service reveal">
-        <h3>Overnight care</h3>
-        <div class="service-price">1–3 days – €50<span class="sep">·</span>3–5 days – €45<span class="sep">·</span>6+ days – €40</div>
-        <p>A full service dedicated to keeping your dog's routine as consistent and stress-free as possible
-            while you're away. Your dog stays in the comfort of their own home with the full attention of a
-            trusted caregiver.</p>
-        <p>Whether your dog struggles with loneliness, needs medication, or simply thrives off human company,
-            this will be a personalised service built entirely around their needs. I'm there throughout the
-            day and night to provide meals, walks, medication, activities, and anything else they require.</p>
-    </div>
-
-    <div class="service reveal">
-        <h3>Meet &amp; greet</h3>
-        <div class="service-price">€10 per visit</div>
-        <p>Get to know each other before committing to regular services.</p>
-    </div>
+    {{SERVICES}}
 </section>
 
 <section class="contact" id="contact">
-    <h2 class="reveal">Get In Touch</h2>
+    <h2 class="reveal">{{CONTACT_HEADING}}</h2>
 
     <form id="contact-form" class="contact-form reveal">
         <div class="form-group">
@@ -196,12 +117,7 @@
             <label for="service">Service Interested In</label>
             <select id="service" name="service" required>
                 <option value="">Select a service</option>
-                <option value="30min-walk">30 Minute Walk</option>
-                <option value="60min-walk">60 Minute Walk</option>
-                <option value="daily-checkin">Daily Check-ins</option>
-                <option value="Late night stays">Late night stays</option>
-                <option value="overnight-care">Overnight Care</option>
-                <option value="meet-greet">Meet &amp; Greet</option>
+                {{SERVICE_OPTIONS}}
             </select>
         </div>
 

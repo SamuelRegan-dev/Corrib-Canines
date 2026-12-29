@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
-const { validate, render } = require('../scripts/render');
+const { validate, render, renderDemo } = require('../scripts/render');
 
 const template = fs.readFileSync('templates/index.html', 'utf8');
 const content = change => ({
@@ -17,7 +17,27 @@ const page = change => {
 };
 const priced = amount => ({ services: [{ name: 'Walk', prices: [{ amount }] }] });
 
-test('current content is valid', () => validate(JSON.parse(fs.readFileSync('content/site.json', 'utf8'))));
+test('current content is valid', () => {
+    for (const name of ['site', 'demo1', 'demo2']) validate(JSON.parse(fs.readFileSync(`content/${name}.json`, 'utf8')));
+});
+
+test('demo pages show edits safely', () => {
+    const bad = '"><script>alert(1)</script>';
+    const demo = {
+        title: bad, slides: [{ photo: 'a', photoDescription: bad }], aboutHeading: bad,
+        about: [{ heading: bad, paragraphs: [bad], photo: 'a', photoDescription: bad }, { heading: 'No photo' }],
+        servicesHeading: bad, services: [{ name: bad, prices: [{ label: bad, amount: 1, unit: bad }], paragraphs: [bad] }],
+        contactHeading: bad,
+    };
+    validate(demo);
+    for (const name of ['demo1', 'demo2']) {
+        const html = renderDemo(fs.readFileSync(`templates/${name}.html`, 'utf8'), demo, { a: '/a.webp' });
+        assert.doesNotMatch(html, /<script>alert|undefined|null|{{/);
+        assert.match(html, /src="\/a.webp"/);
+    }
+    assert.throws(() => validate({ ...demo, slides: [] }));
+    assert.throws(() => validate({ ...demo, about: [{ heading: 'x', photoPosition: '0;color:red' }] }));
+});
 
 test('paragraphs and sections can be added or left out', () => {
     assert.match(page(), /One<br><br>Two/);

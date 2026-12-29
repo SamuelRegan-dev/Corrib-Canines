@@ -1,0 +1,141 @@
+{
+  "title": "Dog walking made\nsimple.",
+  "titlePhone": "Dog walking\nmade simple.",
+  "slides": [
+    {
+      "photo": "/uploads/CorribDemoImg9.jpg",
+      "photoDescription": "A dalmatian and a white husky on a walk beside a lake"
+    },
+    {
+      "photo": "/uploads/CorribDemoImg8.jpg",
+      "photoDescription": "A German shepherd on a lead by the shore at low tide"
+    },
+    {
+      "photo": "/uploads/CorribDemoImg5.jpg",
+      "photoDescription": "A husky puppy being carried indoors"
+    }
+  ],
+  "aboutHeading": "Why choose us?",
+  "about": [
+    {
+      "heading": "Pet care you can trust",
+      "paragraphs": [
+        "Filler text. Blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah."
+      ],
+      "photo": "/uploads/CorribDemoImg4.jpg",
+      "photoDescription": "A whippet and a black collie greeting each other on a lead",
+      "photoPosition": 76
+    },
+    {
+      "heading": "Built around your dog",
+      "paragraphs": [
+        "Filler text. Blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah."
+      ],
+      "photo": "/uploads/CorribDemoImg6.jpg",
+      "photoDescription": "A black dog waiting close to heel on a playing field",
+      "photoPosition": 62
+    },
+    {
+      "heading": "Local to Galway",
+      "paragraphs": [
+        "Filler text. Blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah."
+      ],
+      "photo": "/uploads/CorribDemoImg3.jpg",
+      "photoDescription": "A black labrador sitting on a gravel track beside a small terrier",
+      "photoPosition": 53
+    }
+  ],
+  "servicesHeading": "Our Services",
+  "services": [
+    {
+      "name": "30 minute walk",
+      "prices": [
+        {
+          "label": "1 dog",
+          "amount": 15
+        },
+        {
+          "label": "2 dogs",
+          "amount": 20
+        }
+      ],
+      "paragraphs": [
+        "Perfect for a quick bathroom break and some light exercise."
+      ]
+    },
+    {
+      "name": "60 minute walk",
+      "prices": [
+        {
+          "label": "1 dog",
+          "amount": 20
+        },
+        {
+          "label": "2 dogs",
+          "amount": 25
+        }
+      ],
+      "paragraphs": [
+        "A full hour of exercise, exploration, and enrichment."
+      ]
+    },
+    {
+      "name": "Daily check-ins",
+      "prices": [
+        {
+          "amount": 30,
+          "unit": "per day"
+        }
+      ],
+      "paragraphs": [
+        "Daily check-ins consist of a morning & evening visit, 1–2 walks, feeding, toilet & playtime. Additionally, any grooming such as brushing, medicines etc."
+      ]
+    },
+    {
+      "name": "Late night stays",
+      "prices": [
+        {
+          "amount": 40,
+          "unit": "a night"
+        }
+      ],
+      "paragraphs": [
+        "This service includes a morning check in, two walks during the day, treats, plenty of company in the evening, and settling your dog in for bed before I leave for the night."
+      ]
+    },
+    {
+      "name": "Overnight care",
+      "prices": [
+        {
+          "label": "1–3 days",
+          "amount": 50
+        },
+        {
+          "label": "3–5 days",
+          "amount": 45
+        },
+        {
+          "label": "6+ days",
+          "amount": 40
+        }
+      ],
+      "paragraphs": [
+        "A full service dedicated to keeping your dog's routine as consistent and stress-free as possible while you're away. Your dog stays in the comfort of their own home with the full attention of a trusted caregiver.",
+        "Whether your dog struggles with loneliness, needs medication, or simply thrives off human company, this will be a personalised service built entirely around their needs. I'm there throughout the day and night to provide meals, walks, medication, activities, and anything else they require."
+      ]
+    },
+    {
+      "name": "Meet & greet",
+      "prices": [
+        {
+          "amount": 10,
+          "unit": "per visit"
+        }
+      ],
+      "paragraphs": [
+        "Get to know each other before committing to regular services."
+      ]
+    }
+  ],
+  "contactHeading": "Get In Touch"
+}

@@ -25,4 +25,4 @@ DEMO_PASS=
 ## Editing the content
 The owner edits `content/` through [Pages CMS](https://app.pagescms.org). Each save is a commit, which Netlify builds and deploys.
 
-Page layout is in `templates/index.html`. Use `npm run build`, `npm run dev` and `npm test`.
+The main site and both demos each have a content file and a layout in `templates/`. Use `npm run build`, `npm run dev` and `npm test`.

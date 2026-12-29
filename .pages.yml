@@ -10,9 +10,63 @@ settings:
   content:
     merge: true
 
+components:
+  services:
+    label: Services and prices
+    type: object
+    required: true
+    list:
+      min: 1
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - name: name
+        label: Service name
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: prices
+        label: Prices
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible: false
+        fields:
+          - name: label
+            label: Before the price (optional)
+            description: "For example: 2 dogs"
+            type: string
+          - name: amount
+            label: Price in euro
+            description: Just the number, without the € sign.
+            type: number
+            required: true
+            options:
+              min: 1
+              max: 1000
+          - name: unit
+            label: After the price (optional)
+            description: "For example: per day"
+            type: string
+      - name: paragraphs
+        label: Description paragraphs
+        description: "Add, delete or reorder paragraphs. For bold, put two stars on each side: **like this**."
+        type: text
+        list: true
+  photo:
+    label: Photo
+    type: image
+  photoDescription:
+    label: Photo description
+    description: Needed for every photo. Describes it for blind visitors and Google.
+    type: string
+
 content:
   - name: site
-    label: Website content
+    label: Main website
     type: file
     path: content/site.json
     operations:
@@ -34,50 +88,7 @@ content:
         type: text
         list: true
       - name: services
-        label: Services and prices
-        type: object
-        required: true
-        list:
-          min: 1
-          collapsible:
-            collapsed: true
-            summary: "{name}"
-        fields:
-          - name: name
-            label: Service name
-            type: string
-            required: true
-            options:
-              maxlength: 60
-          - name: prices
-            label: Prices
-            type: object
-            required: true
-            list:
-              min: 1
-              collapsible: false
-            fields:
-              - name: label
-                label: Before the price (optional)
-                description: "For example: 2 dogs"
-                type: string
-              - name: amount
-                label: Price in euro
-                description: Just the number, without the € sign.
-                type: number
-                required: true
-                options:
-                  min: 1
-                  max: 1000
-              - name: unit
-                label: After the price (optional)
-                description: "For example: per day"
-                type: string
-          - name: paragraphs
-            label: Description paragraphs
-            description: "Add, delete or reorder paragraphs. For bold, put two stars on each side: **like this**."
-            type: text
-            list: true
+        component: services
       - name: sections
         label: Extra sections
         description: Optional sections shown between the prices and the contact form.
@@ -101,3 +112,147 @@ content:
             label: Paragraphs
             type: text
             list: true
+
+  - name: demo1
+    label: Demo 1
+    type: file
+    path: content/demo1.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Main heading
+        type: text
+        required: true
+      - name: titlePhone
+        label: Main heading on phones (optional)
+        description: Lets the line break differ on phones. Leave empty to use the main heading.
+        type: text
+      - name: slides
+        label: Slideshow photos
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {photoDescription}"
+        fields:
+          - name: photo
+            component: photo
+            required: true
+          - name: photoDescription
+            component: photoDescription
+            required: true
+      - name: aboutHeading
+        label: About heading
+        type: string
+        required: true
+      - name: about
+        label: About sections
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {heading}"
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+          - name: photo
+            component: photo
+          - name: photoDescription
+            component: photoDescription
+          - name: photoPosition
+            label: Photo position (optional)
+            description: Which part of a tall photo to show. 0 is the top, 50 the middle, 100 the bottom.
+            type: number
+            options:
+              min: 0
+              max: 100
+      - name: servicesHeading
+        label: Services heading
+        type: string
+        required: true
+      - name: services
+        component: services
+      - name: contactHeading
+        label: Contact heading
+        type: string
+        required: true
+
+  - name: demo2
+    label: Demo 2
+    type: file
+    path: content/demo2.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Main heading
+        type: text
+        required: true
+      - name: slides
+        label: Slideshow photos
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {photoDescription}"
+        fields:
+          - name: photo
+            component: photo
+            required: true
+          - name: photoDescription
+            component: photoDescription
+            required: true
+      - name: aboutHeading
+        label: About heading
+        type: string
+        required: true
+      - name: about
+        label: About sections
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {heading}"
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+          - name: photo
+            component: photo
+          - name: photoDescription
+            component: photoDescription
+          - name: photoPosition
+            label: Photo position (optional)
+            description: Which part of a tall photo to show. 0 is the top, 50 the middle, 100 the bottom.
+            type: number
+            options:
+              min: 0
+              max: 100
+      - name: servicesHeading
+        label: Services heading
+        type: string
+        required: true
+      - name: services
+        component: services
+      - name: contactHeading
+        label: Contact heading
+        type: string
+        required: true

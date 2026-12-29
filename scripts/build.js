@@ -2,23 +2,36 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const { validate, render } = require('./render');
+const { validate, photosIn, render, renderDemo } = require('./render');
+
+const PAGES = [
+    { content: 'site', template: 'index', output: 'index', render },
+    { content: 'demo1', template: 'demo1', output: 'Demo1', render: renderDemo },
+    { content: 'demo2', template: 'demo2', output: 'Demo2', render: renderDemo },
+];
 
 process.chdir(path.join(__dirname, '..'));
 
 async function build() {
-    const content = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
-    validate(content);
+    const pages = PAGES.map(page => {
+        const data = JSON.parse(fs.readFileSync(`content/${page.content}.json`, 'utf8'));
+        try {
+            validate(data);
+        } catch (err) {
+            throw new Error(`${page.content}: ${err.message}`);
+        }
+        return { ...page, data };
+    });
 
     fs.rmSync('dist', { recursive: true, force: true });
-    for (const item of ['assets', 'css', 'js', 'Demo1.html', 'Demo2.html',
+    for (const item of ['assets', 'css', 'js',
         'google8a99f0495f2ef412.html', 'robots.txt', 'sitemap.xml']) {
         fs.cpSync(item, `dist/${item}`, { recursive: true });
     }
     fs.mkdirSync('dist/uploads');
 
     const photos = {};
-    for (const photo of [content.headerPhoto, ...(content.sections || []).map(s => s.photo)].filter(Boolean)) {
+    for (const photo of new Set(pages.flatMap(p => photosIn(p.data)))) {
         const { name, base } = path.parse(photo);
         photos[photo] = `/uploads/${encodeURIComponent(name)}.webp`;
         await sharp(`content/uploads/${base}`)
@@ -28,7 +41,9 @@ async function build() {
             .toFile(`dist/uploads/${name}.webp`);
     }
 
-    fs.writeFileSync('dist/index.html', render(fs.readFileSync('templates/index.html', 'utf8'), content, photos));
+    for (const { template, output, data, render } of pages) {
+        fs.writeFileSync(`dist/${output}.html`, render(fs.readFileSync(`templates/${template}.html`, 'utf8'), data, photos));
+    }
 }
 
 build().catch(err => {
